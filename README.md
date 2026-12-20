@@ -1,6 +1,6 @@
 # validate-dataclass
 
-**Alpha (0.0.\*)** — value validation for dataclasses. Stdlib only.
+**0.1.0 (beta)** — value validation for dataclasses. Stdlib only.
 
 A small vocabulary layer: declare constraints on dataclass fields, check and
 coerce values, collect clear diagnostics. Import-time checks catch malformed
@@ -12,7 +12,7 @@ I/O, or CLI parsing. Those belong in the consumer.
 ## Install
 
 ```bash
-pip install validate-dataclass   # once published
+pip install validate-dataclass
 ```
 
 Or copy the single module. It has no dependencies beyond the standard library
@@ -110,13 +110,12 @@ them.
 - **Consumer metadata.** Keys outside `Checked.reserved` are forwarded to the
   validator. Reserve your own flags on the subclass or they will be passed
   through and usually raise.
-- **Diagnostic contract.** Message fragments may change in `0.0.*`. They freeze
-  at **0.1.0** and become API.
+- **Diagnostic contract.** Message fragments are frozen as of **0.1.0** and are API.
 
 ## Status
 
-Alpha. The public surface is small and intentional; breaking changes to
-diagnostics are still allowed until 0.1.0.
+Beta (0.1.0). Public surface is small and intentional. Diagnostic message
+fragments are frozen; other API may still evolve carefully before 1.0.
 
 ## License
 

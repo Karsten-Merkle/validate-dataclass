@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# Copyright 2026 the Karsten Merkle
+# Copyright 2026 Karsten Merkle
 """Value validation for dataclasses — the vocabulary layer.
 
 This module knows how to *check* values.  It does not know what a value is for.
@@ -65,10 +65,9 @@ built on top of :func:`fields_of` and :func:`field_options`.
 
 The diagnostic contract
 ======================
-While the package is in the 0.0.* (alpha) series the diagnostic fragments may
-still change.  At **0.1.0** they freeze and become API: consumers may assert on
-``{label}``, ``{name}`` and ``type(value).__name__``, not on the prose around
-them.  Reword one of them only with a version bump after 0.1.0:
+As of **0.1.0** these diagnostic fragments are frozen API.  Consumers may assert
+on ``{label}``, ``{name}`` and ``type(value).__name__``, not on the prose around
+them.  Reword one of them only with a version bump:
 
 * ``"{label}.{name} must be a string, got {type}: {value!r}"``
 * ``"{label}.{name} must not be empty"``
@@ -89,7 +88,7 @@ from collections.abc import Callable, Iterable, Mapping
 from dataclasses import MISSING, Field, dataclass, field, fields, replace
 from typing import Any, ClassVar, Protocol, Self
 
-__version__: str = "0.0.1"
+__version__: str = "0.1.0"
 
 __all__ = [
     "__version__",
