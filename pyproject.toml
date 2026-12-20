@@ -32,8 +32,8 @@ classifiers = [
 dependencies = []
 
 [project.urls]
-Homepage = "https://github.com/example/validate-dataclass"
-Repository = "https://github.com/example/validate-dataclass"
+Homepage = "https://github.com/Karsten-Merkle/validate-dataclass"
+Repository = "https://github.com/Karsten-Merkle/validate-dataclass"
 
 [project.optional-dependencies]
 dev = [

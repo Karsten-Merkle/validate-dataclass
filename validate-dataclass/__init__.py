@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# Copyright 2026 the checked authors
+# Copyright 2026 the Karsten Merkle
 """Value validation for dataclasses — the vocabulary layer.
 
 This module knows how to *check* values.  It does not know what a value is for.
@@ -54,18 +54,14 @@ and names it in ``Checked.error``; :meth:`Checked._validate_self` and
 :func:`normalize` catch ``ValidationError`` and re-raise the consumer's type, so
 nothing escapes the boundary and nothing is caught by accident.
 
-The persistence flag
-====================
-``config_backed=False`` in a field's metadata marks *per-invocation state*: the
-field has a default, but does not belong in the persisted block a consumer
-writes out.  The key is consumer vocabulary — it is deliberately **not** in
-:data:`Checked.reserved`, so a consumer that uses it must reserve it for itself
-(otherwise the flag is forwarded to every validator and raises ``TypeError`` on
-the first construction).
-
-This module does not interpret ``config_backed``.  A consumer that needs
-reflection helpers for it (e.g. listing only the persisted keys) should build
-them on top of :func:`fields_of` and :func:`field_options`.
+Consumer-owned metadata
+=======================
+Keys other than those in :attr:`Checked.reserved` are forwarded unchanged to
+the validator.  A consumer that introduces its own flag (persistence,
+visibility, CLI grouping, …) must add that key to its subclass's ``reserved``
+ClassVar; otherwise the flag is handed to every validator and typically raises
+``TypeError`` on construction.  Reflection helpers for such flags should be
+built on top of :func:`fields_of` and :func:`field_options`.
 
 The diagnostic contract
 ======================
@@ -188,8 +184,8 @@ class Validator(Protocol):
 
 #: Metadata keys owned by this module.  Anything else a consumer puts in
 #: metadata is theirs and is forwarded to the validator untouched — which is why
-#: a consumer's own flag (e.g. ``config_backed=False``) must be added to its
-#: class's :attr:`Checked.reserved`, not expected to be reserved here.
+#: a consumer's own flag must be added to its class's :attr:`Checked.reserved`,
+#: not expected to be reserved here.
 _RESERVED: frozenset[str] = frozenset({"validator", "kind"})
 
 
@@ -566,9 +562,9 @@ class Checked:
     error: ClassVar[type[ValidationError]] = ValidationError
 
     #: Metadata keys owned by the machinery; everything else is a validator
-    #: option.  A consumer that introduces its own persistence flag (e.g.
-    #: ``config_backed``) must add it here, or it is forwarded to every
-    #: validator and raises ``TypeError`` on the first construction.
+    #: option.  A consumer that introduces its own metadata flag must add it
+    #: here, or it is forwarded to every validator and raises ``TypeError`` on
+    #: the first construction.
     reserved: ClassVar[frozenset[str]] = _RESERVED
 
     @classmethod
